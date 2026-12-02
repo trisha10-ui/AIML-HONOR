@@ -9,7 +9,7 @@ estimates how much water a field needs, so farmers can save
 water and improve harvests.
 
 ## Data
-Synthetic farm data (500 zones): nitrogen, water_mm, soil_type,
+real farm data: nitrogen, water_mm, soil_type,
 yield_t_ha. Generated in `farm_model.py`.
 
 ## What I used, by unit
@@ -28,5 +28,5 @@ python farm_model.py
 ## Results
 (Add your R² score, one plot, and 1-2 sentences.)
 
-## Limitations
-Data is synthetic; a real project would use sensor and satellite data.
+## Data 
+crop_yield.xlsx
