@@ -9,25 +9,25 @@ h1{margin:0 0 4px} .sub{color:#5d6f6a;font-family:system-ui,sans-serif;margin:0 
 section{background:#fff;border:1px solid #d9e2df;border-radius:10px;padding:16px;margin-bottom:20px}
 h2{font-size:18px;margin:0 0 8px}
 .cmd{font-family:Consolas,monospace;font-size:14px;margin:0 0 8px}
-pre{background:#eef3f1;border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.5 Consolas,monospace;margin:0}
+pre{background:#eef3f1;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 Consolas,monospace;margin:0}
 img{max-width:100%;margin-top:12px;border:1px solid #d9e2df;border-radius:8px}
 .ok{background:#dff3ec;color:#14624f;padding:2px 8px;border-radius:10px;font:600 12px system-ui}
 .bad{background:#fbe4e0;color:#9b2c1d;padding:2px 8px;border-radius:10px;font:600 12px system-ui}
 .t{color:#5d6f6a}
 </style></head><body><main>
 <h1>Precision Agriculture: Crop Yield &amp; Irrigation Optimizer</h1>
-<p class="sub">Assignment 47 | Advanced Python for ML | Trisha Anil Thepale | generated 02 Dec 2026, 19:05</p>
+<p class="sub">Assignment 47 | Advanced Python for ML | Trisha Anil Thepale | generated 02 Dec 2026, 20:46</p>
 
 <section>
   <h2>Part A + B (Units I, II): classes, pandas, Patsy, statsmodels, scikit-learn</h2>
-  <p class="cmd">$ python farm_model.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">7.7s</span></p>
+  <p class="cmd">$ python farm_model.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">4.2s</span></p>
   <pre>(19412, 14)
-           crop  year      season  ... pest_kg_ha  rain_m3_ha     region
-0      Arecanut  1997  Whole Year  ...       0.31     20514.0  Northeast
-1     Arhar/Tur  1997      Kharif  ...       0.31     20514.0  Northeast
-2   Castor seed  1997      Kharif  ...       0.31     20514.0  Northeast
-3  Cotton(lint)  1997      Kharif  ...       0.31     20514.0  Northeast
-4  Dry chillies  1997  Whole Year  ...       0.31     20514.0  Northeast
+           crop  year      season  ...  pest_kg_ha  rain_m3_ha     region
+0      Arecanut  1997  Whole Year  ...        0.31     20514.0  Northeast
+1     Arhar/Tur  1997      Kharif  ...        0.31     20514.0  Northeast
+2   Castor seed  1997      Kharif  ...        0.31     20514.0  Northeast
+3  Cotton(lint)  1997      Kharif  ...        0.31     20514.0  Northeast
+4  Dry chillies  1997  Whole Year  ...        0.31     20514.0  Northeast
 
 [5 rows x 14 columns]
            mean  median  count
@@ -77,7 +77,7 @@ Caught: File not found: D:\RBU 2ND YEAR\project47_precision_agriculture\nofile.c
 </section>
 <section>
   <h2>Part C (Unit III): NumPy broadcasting, ufuncs, strides, Numba</h2>
-  <p class="cmd">$ python part_c_numpy.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">6.9s</span></p>
+  <p class="cmd">$ python part_c_numpy.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">4.0s</span></p>
   <pre>Numba active: True
 
 Water deficit grid (mm), crops x states: (5, 30)
@@ -104,13 +104,13 @@ Running total (accumulate), last value: 3503544608
 
 3-year rolling mean yield, last 3: [4.71 4.8  4.63]
 Strides C order: (32, 8) | Fortran order: (8, 24)
-Row-sum time C vs F order (s): (0.0133, 0.0041)
+Row-sum time C vs F order (s): (0.0147, 0.0047)
 
 Take / repeat / tile: (array([&#x27;Delhi&#x27;, &#x27;Tamil Nadu&#x27;, &#x27;Puducherry&#x27;], dtype=object), array([1, 1, 1, 2, 2, 2]), array([1, 2, 1, 2, 1, 2]), array([13.12,  8.18,  7.82]))</pre>
 </section>
 <section>
   <h2>Part D (Unit IV): structured arrays, memmap, HDF5, njit, plots</h2>
-  <p class="cmd">$ python part_d_storage.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">10.6s</span></p>
+  <p class="cmd">$ python part_d_storage.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">5.0s</span></p>
   <pre>Numba active: True
 Structured array: (19412,) (&#x27;year&#x27;, &#x27;rain_mm&#x27;, &#x27;fert_kg_ha&#x27;, &#x27;pest_kg_ha&#x27;, &#x27;yield_t_ha&#x27;)
 Memmap read back equal: True
@@ -127,7 +127,7 @@ Saved plot: D:\RBU 2ND YEAR\project47_precision_agriculture\outputs\part_d_repor
 </section>
 <section>
   <h2>Part E (Unit V): PySpark, packaged module, neural network</h2>
-  <p class="cmd">$ python part_e_spark_dl.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">48.1s</span></p>
+  <p class="cmd">$ python part_e_spark_dl.py &nbsp; <span class="ok">Success</span> &nbsp; <span class="t">27.4s</span></p>
   <pre>farm_audit version: 0.1.0
 Audit before cleaning: {&#x27;rows&#x27;: 19689, &#x27;columns&#x27;: 10, &#x27;missing_values&#x27;: 0}
 
@@ -142,64 +142,92 @@ Best crop per state (first 5):
 |Chhattisgarh     |Bajra    |17.10095790448719 |1   |
 +-----------------+---------+------------------+----+
 only showing top 5 rows
-Spark step skipped: Py4JJavaError - An error occurred while calling z:org.apache.spark.api.python.PythonRDD.collectAndServe.
-: org.apache.spark.SparkException: Job aborted due to stage f
-PyTorch neural network, test R2 (log yield): 0.84
-SUCCESS: The process with PID 19312 (child process of PID 7528) has been terminated.
-SUCCESS: The process with PID 7528 (child process of PID 25224) has been terminated.
-SUCCESS: The process with PID 25224 (child process of PID 28192) has been terminated.
+Top 3 states by total production (RDD): [(&#x27;Uttar Pradesh&#x27;, 4442585302), (&#x27;Maharashtra&#x27;, 1878564915), (&#x27;Karnataka&#x27;, 1080631366)]
+
+Catalyst physical plan:
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- Filter (13)
+   +- Window (12)
+      +- WindowGroupLimit (11)
+         +- Sort (10)
+            +- Exchange (9)
+               +- WindowGroupLimit (8)
+                  +- Sort (7)
+                     +- HashAggregate (6)
+                        +- Exchange (5)
+                           +- HashAggregate (4)
+                              +- Project (3)
+                                 +- Filter (2)
+                                    +- Scan csv  (1)
 
 
+(1) Scan csv
+Output [3]: [Crop#17, State#20, Yield#26]
+Batched: false
+Location: InMemoryFileIndex [file:/D:/RBU 2ND YEAR/project47_precision_agriculture/crop_yield.csv]
+PushedFilters: [IsNotNull(Yield), GreaterThan(Yield,0.0)]
+ReadSchema: struct&lt;Crop:string,State:string,Yield:double&gt;
+
+(2) Filter
+Input [3]: [Crop#17, State#20, Yield#26]
+Condition : ((isnotnull(Yield#26) AND (Yield#26 &gt; 0.0)) AND NOT (trim(Crop#17, None) = Coconut))
+
+(3) Project
+Output [3]: [trim(Crop#17, None) AS Crop#112, trim(State#20, None) AS State#113, Yield#26]
+Input [3]: [Crop#17, State#20, Yield#26]
+
+(4) HashAggregate
+Input [3]: [Crop#112, State#113, Yield#26]
+Keys [2]: [State#113, Crop#112]
+Functions [1]: [partial_avg(Yield#26)]
+Aggregate Attributes [2]: [sum#132, count#133L]
+Results [4]: [State#113, Crop#112, sum#134, count#135L]
+
+(5) Exchange
+Input [4]: [State#113, Crop#112, sum#134, count#135L]
+Arguments: hashpartitioning(State#113, Crop#112, 4), ENSURE_REQUIREMENTS, [plan_id=299]
+
+(6) HashAggregate
+Input [4]: [State#113, Crop#112, sum#134, count#135L]
+Keys [2]: [State#113, Crop#112]
+Functions [1]: [avg(Yield#26)]
+Aggregate Attributes [1]: [avg(Yield#26)#125]
+Results [3]: [State#113, Crop#112, avg(Yield#26)#125 AS avg_yield#114]
+
+(7) Sort
+Input [3]: [State#113, Crop#112, avg_yield#114]
+Arguments: [State#113 ASC NULLS FIRST, avg_yield#114 DESC NULLS LAST], false, 0
+
+(8) WindowGroupLimit
+Input [3]: [State#113, Crop#112, avg_yield#114]
+Arguments: [State#113], [avg_yield#114 DESC NULLS LAST], row_number(), 1, Partial
+
+(9) Exchange
+Input [3]: [State#113, Crop#112, avg_yield#114]
+Arguments: hashpartitioning(State#113, 4), ENSURE_REQUIREMENTS, [plan_id=305]
+
+(10) Sort
+Input [3]: [State#113, Crop#112, avg_yield#114]
+Arguments: [State#113 ASC NULLS FIRST, avg_yield#114 DESC NULLS LAST], false, 0
+
+(11) WindowGroupLimit
+Input [3]: [State#113, Crop#112, avg_yield#114]
+Arguments: [State#113], [avg_yield#114 DESC NULLS LAST], row_number(), 1, Final
+
+(12) Window
+Input [3]: [State#113, Crop#112, avg_yield#114]
+Arguments: [row_number() windowspecdefinition(State#113, avg_yield#114 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rank#126], [State#113], [avg_yield#114 DESC NULLS LAST]
+
+(13) Filter
+Input [4]: [State#113, Crop#112, avg_yield#114, rank#126]
+Condition : (rank#126 = 1)
+
+(14) AdaptiveSparkPlan
+Output [4]: [State#113, Crop#112, avg_yield#114, rank#126]
+Arguments: isFinalPlan=false
 
 
-
-
-
-
-
-
-
-26/12/02 19:05:09 ERROR Executor: Exception in task 0.0 in stage 14.0 (TID 9)
-org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting &#x27;spark.sql.execution.pyspark.udf.faulthandler.enabled&#x27; or&#x27;spark.python.worker.faulthandler.enabled&#x27; configuration to &#x27;true&#x27; for the better Python traceback.
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1136)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1118)
-	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
-	at org.apache.spark.api.python.PythonRunner$$anon$5.read(PythonRunner.scala:1647)
-	at org.apache.spark.api.python.PythonRunner$$anon$5.read(PythonRunner.scala:1624)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
-	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-	at scala.collection.Iterator$GroupedIterator.fill(Iterator.scala:263)
-	at scala.collection.Iterator$GroupedIterator.hasNext(Iterator.scala:265)
-	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
-	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
-	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
-	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
-	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
-	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
-	at org.apache.spark.scheduler.Task.run(Task.scala:147)
-	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
-	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
-	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.io.IOException: An established connection was aborted by the software in your host machine
-	at java.base/sun.nio.ch.SocketDispatcher.write0(Native Method)
-	at java.base/sun.nio.ch.SocketDispatcher.write(SocketDispatcher.java:54)
-	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:132)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:76)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:53)
-	at java.base/sun.nio.ch.SocketChannelImpl.write(SocketChannelImpl.java:532)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.writeBufferedInputToPythonWorker(PythonRunner.scala:1428)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.writeAdditionalInputToPythonWorker(PythonRunner.scala:1386)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:1316)
-	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:244)
-	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:263)
-	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:381)
-	at org.apache.spark.api.python.PythonRunner$$anon$5.read(PythonRunner.scala:1632)
-	... 20 more
-26/12/02 19:05:09 ERROR TaskSetManager: Task 0 in stage 14.0 failed 1 times; aborting job</pre>
+PyTorch neural network, test R2 (log yield): 0.84</pre>
 </section>
 </main></body></html>
