@@ -57,13 +57,15 @@ This creates `dist/farm_audit-0.1.0-py3-none-any.whl`.
   are assumed, illustrative values, not measured data.
 - Fertiliser and pesticide coefficients show association, not cause and effect.
   
-  ## Files Format
--Project/
- README.md
-  47_precision_agriculture/
+## Files Format
+
+```
+Project/
+README.md
+project47_precision_agriculture/
   requirements.txt
   pyproject.toml
-  crop_yield.xlsx
+  crop_yield.csv
   farm_model.py
   numba_compat.py
   part_c_numpy.py
@@ -75,3 +77,4 @@ This creates `dist/farm_audit-0.1.0-py3-none-any.whl`.
     part_d_report.png
   dist/
     farm_audit-0.1.0-py3-none-any.whl
+```
