@@ -1,0 +1,11 @@
+pandas
+numpy
+patsy
+statsmodels
+scikit-learn
+numba
+h5py
+matplotlib
+seaborn
+pyspark
+torch
