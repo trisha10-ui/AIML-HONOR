@@ -49,6 +49,7 @@ This creates `dist/farm_audit-0.1.0-py3-none-any.whl`.
 - Highest estimated irrigation need: Haryana (about 714 mm/year), Punjab (671), Delhi (547).
 - Spark: best crop per state computed with a Window function; Catalyst plan shown with `explain()`.
 - Figure: `outputs/part_d_report.png`.
+- Open outputs/results.html in a browser to see all results
 
 ## Limitations
 - Data is state-level, not per-farm, and has no soil data.
@@ -71,10 +72,13 @@ project47_precision_agriculture/
   part_c_numpy.py
   part_d_storage.py
   part_e_spark_dl.py
+  make_report.py
   farm_audit/
     __init__.py
   outputs/
     part_d_report.png
+    result.pdf
+
   dist/
     farm_audit-0.1.0-py3-none-any.whl
 ```
