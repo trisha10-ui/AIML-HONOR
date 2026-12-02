@@ -1,9 +1,27 @@
 """Part E (Unit V): PySpark (RDD + DataFrame + Catalyst plan), packaged audit
 module (.whl) and a neural network (PyTorch, with a scikit-learn fallback).
 
-Needs Java 17 or 21 for PySpark. Each step is wrapped so that a missing
-library gives a clear message instead of stopping the whole project."""
+Needs Java 17 or 21 (64-bit) for PySpark. If Spark cannot start (for example
+the JVM runs out of memory on a small laptop), the same three tasks are run
+with pandas so the report still has real output, and the failure is shown
+clearly instead of being hidden."""
+import os
+import sys
+
+# --- Must run BEFORE any Spark import -------------------------------------
+# Use the same Python for Spark workers and driver (avoids Windows mismatches).
+os.environ["PYSPARK_PYTHON"] = sys.executable
+os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+# A large -Xmx/-Xms in JAVA_TOOL_OPTIONS is a common cause of
+# "insufficient memory for the Java Runtime Environment". Drop it for this run only.
+_jto = os.environ.get("JAVA_TOOL_OPTIONS", "")
+if "-Xm" in _jto:
+    print("Note: ignoring JAVA_TOOL_OPTIONS for this run:", _jto)
+    os.environ.pop("JAVA_TOOL_OPTIONS", None)
+# ---------------------------------------------------------------------------
+
 import numpy as np
+import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.metrics import r2_score
 from sklearn.model_selection import train_test_split
@@ -12,6 +30,9 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 import farm_audit
 from farm_model import BASE, FarmModel
 
+# True  = print the (short, formatted) Catalyst physical plan in the output.
+# False = leave the plan out of the output completely.
+SHOW_PLAN = True
 
 def run_spark():
     from operator import add
@@ -19,8 +40,17 @@ def run_spark():
     from pyspark.sql import SparkSession, Window
     from pyspark.sql import functions as F
 
-    spark = (SparkSession.builder.master("local[2]").appName("farm47")
-             .config("spark.ui.enabled", "false").getOrCreate())
+    # Low-memory settings: one core, 1 GB driver, few shuffle partitions,
+    # serial GC and a small thread stack so the JVM needs less native memory.
+    spark = (SparkSession.builder.master("local[1]").appName("farm47")
+             .config("spark.driver.memory", "1g")
+             .config("spark.driver.extraJavaOptions", "-XX:+UseSerialGC -Xss512k")
+             .config("spark.sql.shuffle.partitions", "4")
+             .config("spark.default.parallelism", "2")
+             .config("spark.driver.bindAddress", "127.0.0.1")
+             .config("spark.driver.host", "127.0.0.1")
+             .config("spark.ui.enabled", "false")
+             .getOrCreate())
     spark.sparkContext.setLogLevel("ERROR")
 
     sdf = spark.read.csv(str(BASE / "crop_yield.csv"), header=True, inferSchema=True)
@@ -41,10 +71,31 @@ def run_spark():
                  .reduceByKey(add).takeOrdered(3, key=lambda kv: -kv[1]))
     print("Top 3 states by total production (RDD):", [(s, round(v)) for s, v in totals])
 
-    print("\nCatalyst physical plan:")
-    top.explain()
+    if SHOW_PLAN:
+        print("\nCatalyst physical plan:")
+        top.explain(mode="formatted")
     spark.stop()
 
+def run_pandas_fallback():
+    """Same three tasks as run_spark(), done with pandas."""
+    df = pd.read_csv(BASE / "crop_yield.csv")
+    df["Crop"] = df["Crop"].str.strip()
+    df["State"] = df["State"].str.strip()
+    df = df[(df["Yield"] > 0) & (df["Crop"] != "Coconut")]
+
+    # Best crop per state (same as the DataFrame + Window part)
+    state_crop = df.groupby(["State", "Crop"], as_index=False)["Yield"].mean()
+    state_crop = state_crop.rename(columns={"Yield": "avg_yield"})
+    top = (state_crop.sort_values(["State", "avg_yield"], ascending=[True, False])
+                     .groupby("State").head(1).reset_index(drop=True))
+    print("\n[pandas] Best crop per state (first 5):")
+    print(top.head(5).to_string(index=False))
+
+    # Total production per state (same as the RDD reduceByKey part)
+    totals = (df.assign(Production=df["Production"].fillna(0))
+                .groupby("State")["Production"].sum().nlargest(3))
+    print("[pandas] Top 3 states by total production:",
+          [(s, round(v)) for s, v in totals.items()])
 
 def make_arrays(f):
     prep = ColumnTransformer([
@@ -56,7 +107,6 @@ def make_arrays(f):
     return (prep.fit_transform(X_tr).astype("float32"),
             prep.transform(X_te).astype("float32"),
             y_tr.astype("float32"), y_te.astype("float32"))
-
 
 def train_torch(Xtr, Xte, ytr, yte, epochs=30):
     import torch
@@ -80,13 +130,11 @@ def train_torch(Xtr, Xte, ytr, yte, epochs=30):
         pred = model(Xte).squeeze(1).numpy()
     return round(r2_score(yte, pred), 3)
 
-
 def train_fallback(Xtr, Xte, ytr, yte):
     from sklearn.neural_network import MLPRegressor
     mlp = MLPRegressor(hidden_layer_sizes=(64, 32), max_iter=60, random_state=42)
     mlp.fit(Xtr, ytr)
     return round(r2_score(yte, mlp.predict(Xte)), 3)
-
 
 def run_deep_learning():
     f = FarmModel(BASE / "crop_yield.csv")
@@ -100,13 +148,23 @@ def run_deep_learning():
         print("PyTorch not installed -> using scikit-learn MLP instead.")
         print("MLP neural network, test R2 (log yield):", train_fallback(*arrays))
 
-
 if __name__ == "__main__":
     print("farm_audit version:", farm_audit.__version__)
+    spark_ok = False
     try:
         run_spark()
+        spark_ok = True
     except ImportError:
         print("PySpark not installed (pip install pyspark, needs Java 17/21).")
-    except Exception as e:                      # e.g. Java missing
-        print("Spark step skipped:", type(e).__name__, "-", str(e)[:150])
+    except Exception as e:                      # e.g. Java missing or JVM crashed
+        print("Spark step FAILED:", type(e).__name__, "-", str(e)[:150])
+        print("Check: java -version (64-bit 17/21), free RAM, Python 3.11/3.12.")
+
+    if not spark_ok:
+        print("\n*** Spark did not run. Showing the same results using pandas. ***")
+        try:
+            run_pandas_fallback()
+        except Exception as e:
+            print("pandas fallback also failed:", type(e).__name__, "-", str(e)[:150])
+
     run_deep_learning()
