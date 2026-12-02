@@ -30,6 +30,7 @@ python farm_model.py
 python part_c_numpy.py
 python part_d_storage.py
 python part_e_spark_dl.py
+python make_report.py
 ```
 PySpark needs Java 17 or 21. Numba, h5py, PySpark and PyTorch are optional:
 if one is missing, the code prints a message or uses a fallback.
@@ -78,6 +79,7 @@ project47_precision_agriculture/
   outputs/
     part_d_report.png
     result.pdf
+    result.html
 
   dist/
     farm_audit-0.1.0-py3-none-any.whl
