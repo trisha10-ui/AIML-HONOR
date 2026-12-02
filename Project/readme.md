@@ -64,7 +64,8 @@ This creates `dist/farm_audit-0.1.0-py3-none-any.whl`.
 ```
 Project/
 README.md
-project47_precision_agriculture/
+
+47_precision_agriculture/
   requirements.txt
   pyproject.toml
   crop_yield.csv
@@ -74,8 +75,10 @@ project47_precision_agriculture/
   part_d_storage.py
   part_e_spark_dl.py
   make_report.py
+
   farm_audit/
     __init__.py
+
   outputs/
     part_d_report.png
     result.pdf
