@@ -69,7 +69,7 @@ This creates `dist/farm_audit-0.1.0-py3-none-any.whl`.
 - Spark: best crop per state computed with a Window function; Catalyst plan shown with `explain()`.
 - Simulated field trials: Ridge poly-3 R-squared 0.947, HistGradientBoosting 0.924, RandomForest 0.906 (`outputs/part_b_benchmark.csv`).
 - Figures: `outputs/part_d_report.png`, `outputs/yield_response_surface.png`, `outputs/moisture_maps.png`.
-- Open `outputs/result.html` in a browser to see all results.
+- Open `outputs/results.html` in a browser to see all results.
 
 ## Limitations
 
