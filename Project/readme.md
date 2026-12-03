@@ -113,8 +113,8 @@ README.md
     part_b_benchmark.csv         
     farm_rasters.h5              (created when part_d_rasters.py runs)
     parquet_lake/                (created when part_e_parquet_fastai.py runs)
-    result.pdf
-    result.html
+    results.pdf
+    results.html
 
   dist/
     farm_audit-0.1.0-py3-none-any.whl
