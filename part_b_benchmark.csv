@@ -1,4 +1,0 @@
-model,cv_r2_mean,cv_r2_std,test_r2,test_rmse
-Ridge (poly deg 3),0.944,0.006,0.947,0.307
-HistGradientBoosting,0.915,0.01,0.924,0.366
-RandomForest,0.915,0.01,0.906,0.408
